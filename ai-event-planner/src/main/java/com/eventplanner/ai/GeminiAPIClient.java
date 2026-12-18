@@ -20,14 +20,30 @@ public class GeminiAPIClient implements AutoCloseable {
 
     public GeminiAPIClient() { this(GeminiAPIClient::openSession); }
 
+    /** Evaluation-only bounded transport; normal GUI and CLI retain their original settings. */
+    public static GeminiAPIClient forEvaluation(int timeoutMillis) {
+        if (timeoutMillis < 1) throw new IllegalArgumentException("Timeout must be positive.");
+        return new GeminiAPIClient(() -> openSession(timeoutMillis, true));
+    }
+
     GeminiAPIClient(java.util.function.Supplier<Session> sessionFactory) {
         this.sessionFactory = java.util.Objects.requireNonNull(sessionFactory);
     }
 
     private static Session openSession() {
+        return openSession(60_000, false);
+    }
+    /** Short, deterministic SDK backoff: the SDK can sleep beyond its call timeout. */
+    static HttpOptions.Builder evaluationHttpOptions(int timeoutMillis) {
+        return HttpOptions.builder().timeout(timeoutMillis).retryOptions(
+                com.google.genai.types.HttpRetryOptions.builder().attempts(2)
+                    .initialDelay(0.1).maxDelay(0.1).jitter(0.0).build());
+    }
+    private static Session openSession(int timeoutMillis, boolean bounded) {
         GeminiConfiguration configuration = GeminiConfiguration.load();
+        var options = bounded ? evaluationHttpOptions(timeoutMillis) : HttpOptions.builder().timeout(timeoutMillis);
         Client client = Client.builder().apiKey(configuration.apiKey())
-                .httpOptions(HttpOptions.builder().timeout(60_000).build()).build();
+                .httpOptions(options.build()).build();
         return new Session() {
             @Override public String generate(String prompt) {
                 var config = GenerateContentConfig.builder().responseMimeType("application/json").build();
@@ -55,9 +71,27 @@ public class GeminiAPIClient implements AutoCloseable {
             throw ex;
         } catch (RuntimeException ex) {
             LOGGER.log(System.Logger.Level.WARNING, diagnostic(ex));
-            // Do not attach the SDK cause: UI callers could expose its request/response data.
-            throw new PlanningException("Gemini request failed. Check API credentials, model access, quota and network, then retry.");
+            throw new PlanningException(safeMessage(ex));
         }
+    }
+
+    static String safeMessage(Throwable failure) {
+        var seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<Throwable, Boolean>());
+        boolean io = false;
+        for (Throwable cause = failure; cause != null && seen.size() < 8 && seen.add(cause); cause = cause.getCause()) {
+            if (cause instanceof ApiException api) return switch (api.code()) {
+                case 500, 502, 503, 504 -> "Gemini provider is unavailable (HTTP " + api.code() + "); please retry later.";
+                case 400, 401, 403, 404 -> "Gemini rejected the request (HTTP " + api.code() + "); check credentials, model configuration and access.";
+                case 429 -> "Gemini quota or rate limit was reached (HTTP 429); please retry later.";
+                default -> "Gemini rejected the request (HTTP " + api.code() + "); please retry or check configuration.";
+            };
+            if (cause instanceof java.net.SocketTimeoutException || cause instanceof java.net.http.HttpTimeoutException
+                    || cause instanceof java.util.concurrent.TimeoutException)
+                return "Gemini request timed out; no generated results were saved. Please retry.";
+            if (cause instanceof java.io.IOException) io = true;
+        }
+        return io ? "Gemini network or I/O request failed; check connectivity and retry."
+                : "Gemini request failed; check configuration and retry.";
     }
 
     @Override public synchronized void close() {

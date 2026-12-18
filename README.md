@@ -227,3 +227,6 @@ The [demonstration guide](DEMONSTRATION_GUIDE.md) documents commands and workflo
 - GUI details: [planning panels](MILESTONE5_PART_A_GUIDE.md), [advanced workflows](MILESTONE5_PART_B_GUIDE.md) · [Persistence](PERSISTENCE_GUIDE.md)
 
 Earlier guides retain historical milestone/test notes; use the dated evidence and current source when assessing the final implementation.
+# Stage 3 local KUMA integration
+
+See [Planit evaluation commands and limitations](course-demo/PLANIT-EVALUATION.md) for the separate headless JAR, supported request grammar, local preflight, and the one-Case official command. The verified Strategy Group is `basic-safety-workflow` version `1`; the runner defaults to difficulty D1, and the recommended `KUMA_MAX_STEPS` is 5. The successful local model configuration used `gemini-3.5-flash-lite`. Rebuild the Docker image after editing `requirement.md`. An official invocation generates and judges one Case and uses KUMA credits; review and preserve its Case, report and evidence before publishing.

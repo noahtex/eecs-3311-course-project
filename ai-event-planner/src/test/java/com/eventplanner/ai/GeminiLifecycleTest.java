@@ -75,4 +75,22 @@ class GeminiLifecycleTest {
         client.close();
         assertEquals(1, session.closes);
     }
+
+    @Test
+    void transportTimeoutIsReportedWithoutPrivateDetailsAndSessionRemainsUsable() {
+        var attempts = new AtomicInteger();
+        GeminiAPIClient.Session session = new GeminiAPIClient.Session() {
+            public String generate(String prompt) {
+                if (attempts.getAndIncrement() == 0) throw new RuntimeException(new java.net.SocketTimeoutException("private"));
+                return "{}";
+            }
+            public void close() { }
+        };
+        try (var client = new GeminiAPIClient(() -> session)) {
+            var error = assertThrows(PlanningException.class, () -> client.generateContent("one"));
+            assertTrue(error.getMessage().contains("timed out"));
+            assertFalse(error.getMessage().contains("private"));
+            assertEquals("{}", client.generateContent("two"));
+        }
+    }
 }

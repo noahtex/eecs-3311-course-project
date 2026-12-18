@@ -5,6 +5,17 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class GeminiDiagnosticsTest {
+    @Test void classifiesFailuresWithoutEchoingPrivateMessages() {
+        assertTrue(GeminiAPIClient.safeMessage(new ApiException(503, "secret", "secret")).contains("unavailable"));
+        assertTrue(GeminiAPIClient.safeMessage(new ApiException(401, "secret", "secret")).contains("credentials"));
+        assertTrue(GeminiAPIClient.safeMessage(new ApiException(404, "secret", "secret")).contains("model"));
+        assertTrue(GeminiAPIClient.safeMessage(new RuntimeException(new java.net.SocketTimeoutException("secret"))).contains("timed out"));
+        String interrupted = GeminiAPIClient.safeMessage(new RuntimeException(new java.io.InterruptedIOException("secret")));
+        assertTrue(interrupted.contains("I/O"));
+        assertFalse(interrupted.contains("timed out"));
+        for (var failure : java.util.List.of(new ApiException(503,"secret","secret"), new RuntimeException(new java.io.IOException("secret"))))
+            assertFalse(GeminiAPIClient.safeMessage(failure).contains("secret"));
+    }
     @Test
     void reportsHttpStatusWithoutAnyServerControlledText() {
         var error = new ApiException(429, "secret-status", "Authorization: secret-key; private event data");

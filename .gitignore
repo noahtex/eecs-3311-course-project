@@ -1,1 +1,8 @@
 Microsoft/Windows/PowerShell/ModuleAnalysisCache
+**/target/
+course-demo/my-agent.jar
+course-demo/results/
+/results/
+**/.env
+**/planit.json
+**/planit.lock

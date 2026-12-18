@@ -18,8 +18,15 @@
         <javafx.version>21.0.9</javafx.version>
     </properties>
 
+    <dependencyManagement><dependencies><dependency>
+        <groupId>com.squareup.okhttp3</groupId><artifactId>okhttp</artifactId><version>5.5.1</version>
+    </dependency></dependencies></dependencyManagement>
+
     <!-- Dependencies -->
     <dependencies>
+
+        <dependency><groupId>io.opentelemetry</groupId><artifactId>opentelemetry-sdk</artifactId><version>1.68.0</version></dependency>
+        <dependency><groupId>io.opentelemetry</groupId><artifactId>opentelemetry-exporter-otlp</artifactId><version>1.68.0</version></dependency>
 
         <!-- Official Gemini SDK, pinned for reproducible builds. -->
         <dependency>
@@ -72,6 +79,18 @@
                     <transformers>
                         <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
                         <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer"><mainClass>com.eventplanner.CLIApp</mainClass></transformer>
+                    </transformers>
+                </configuration></execution>
+                <execution><id>evaluation-jar</id><phase>package</phase><goals><goal>shade</goal></goals><configuration>
+                    <shadedArtifactAttached>true</shadedArtifactAttached><shadedClassifierName>eval</shadedClassifierName>
+                    <createDependencyReducedPom>false</createDependencyReducedPom>
+                    <filters><filter><artifact>*:*</artifact><excludes>
+                        <exclude>module-info.class</exclude><exclude>META-INF/versions/**/module-info.class</exclude>
+                        <exclude>META-INF/*.SF</exclude><exclude>META-INF/*.DSA</exclude><exclude>META-INF/*.RSA</exclude>
+                    </excludes></filter></filters>
+                    <transformers>
+                        <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+                        <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer"><mainClass>com.eventplanner.eval.EvalMain</mainClass></transformer>
                     </transformers>
                 </configuration></execution></executions>
             </plugin>
