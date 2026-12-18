@@ -56,20 +56,23 @@ class PlacesAPIClientTest {
                 "accessibilityOptions":{"wheelchairAccessibleEntrance":false,"wheelchairAccessibleParking":true}}]}
                 """);
         });
-        var result = new VenueSearchTool(client).execute("venues near campus");
-        var venue = result.options().get(0);
-        assertEquals("google:actual-provider-id", venue.id());
-        assertEquals("Provider-returned name", venue.name());
-        assertEquals("Provider-returned address", venue.address());
-        assertEquals("(416) 555-0100",venue.providerAttributes().get("nationalPhoneNumber"));
-        assertEquals("https://example.org/venue",venue.providerAttributes().get("websiteUri"));
-        assertFalse(venue.providerAttributes().containsKey("email"));
-        assertEquals(Evidence.Status.PROVIDER_REPORTED, venue.wheelchairEntrance().status());
-        assertFalse(venue.wheelchairEntrance().value());
-        assertNull(venue.capacity().value()); assertNull(venue.rentalCost().value()); assertNull(venue.equipment().value());
-        assertTrue(venue.providerAttributes().get("accessibilityOptions").contains("wheelchairAccessibleParking"));
-        assertFalse(result.warnings().isEmpty());
-        assertEquals(1, new CateringSearchTool(client).execute("catering").options().size());
+        try (var venueTool = new VenueSearchTool(client);
+             var cateringTool = new CateringSearchTool(client)) {
+            var result = venueTool.execute("venues near campus");
+            var venue = result.options().get(0);
+            assertEquals("google:actual-provider-id", venue.id());
+            assertEquals("Provider-returned name", venue.name());
+            assertEquals("Provider-returned address", venue.address());
+            assertEquals("(416) 555-0100",venue.providerAttributes().get("nationalPhoneNumber"));
+            assertEquals("https://example.org/venue",venue.providerAttributes().get("websiteUri"));
+            assertFalse(venue.providerAttributes().containsKey("email"));
+            assertEquals(Evidence.Status.PROVIDER_REPORTED, venue.wheelchairEntrance().status());
+            assertFalse(venue.wheelchairEntrance().value());
+            assertNull(venue.capacity().value()); assertNull(venue.rentalCost().value()); assertNull(venue.equipment().value());
+            assertTrue(venue.providerAttributes().get("accessibilityOptions").contains("wheelchairAccessibleParking"));
+            assertFalse(result.warnings().isEmpty());
+            assertEquals(1, cateringTool.execute("catering").options().size());
+        }
     }
     @Test void emptyProviderResultsStayEmptyAndMissingFieldsStayUnknown() {
         var empty = client(() -> "fake", request -> new PlacesAPIClient.Response(200, "{}"));

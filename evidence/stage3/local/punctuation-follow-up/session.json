@@ -1,0 +1,38 @@
+{
+  "description": "Credential-free local evaluation JAR session; no model operations",
+  "requests": [
+    {
+      "id": "local-1",
+      "input": "Create an event with name 'Campus Music Night', type 'Social', location 'Toronto', start '2027-04-10T18:00', attendance 50, budget 1000, and end '2027-04-10T21:00'.",
+      "otlp": {}
+    },
+    {
+      "id": "local-2",
+      "input": "Add an idea with organizer 'Alex' and text 'Live acoustic music'.",
+      "otlp": {}
+    },
+    {
+      "id": "local-3",
+      "input": "List ideas.",
+      "otlp": {}
+    }
+  ],
+  "responses": [
+    {
+      "id": "local-1",
+      "output": "Created and selected ff5c1faf-f957-4ff6-9acf-9badf70c64bd | Campus Music Night | Social | Toronto | 2027-04-10T18:00 | attendance 50 | budget 1000.0",
+      "telemetry_export_ok": false
+    },
+    {
+      "id": "local-2",
+      "output": "Added idea: EventIdea[id=fa836a19-5288-4127-b765-7c8fb5081a21, organizer=Alex, text=Live acoustic music, submittedAt=2026-12-18T01:45:23.869845500]",
+      "telemetry_export_ok": false
+    },
+    {
+      "id": "local-3",
+      "output": "Ideas: [EventIdea[id=fa836a19-5288-4127-b765-7c8fb5081a21, organizer=Alex, text=Live acoustic music, submittedAt=2026-12-18T01:45:23.869845500]]",
+      "telemetry_export_ok": false
+    }
+  ],
+  "process_exit_code": 0
+}

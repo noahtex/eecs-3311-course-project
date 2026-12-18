@@ -1,0 +1,124 @@
+{
+  "input_id": "step-4",
+  "status": "completed",
+  "output": "Concepts: [EventConcept[id=f88b059c-c6a4-4d6d-9eb9-6be46d142daa, title=Acoustic Stage & Open Mic, summary=A focused live acoustic music event featuring student performers within the budget and attendance limits., themes=[Live Music, Student Performances, Social Gathering], incorporatedIdeas=[e9337716-03a3-45b0-ac17-9b17390e2774], conflicts=[], compromises=[], uncertainties=[External data regarding exact venue availability, actual vendor quotes, and local weather for Toronto on 2027-04-10 are unknown., UNVERIFIED: All generated proposals are assumptions. Venue availability, actual capacity, catering prices and weather have not been checked; confirm manually.]], EventConcept[id=cead6c4a-3762-45bc-bd2e-a29eb12d3462, title=Unplugged Jam and Social, summary=An interactive acoustic music gathering emphasizing casual jams rather than a structured concert format., themes=[Interactive Music, Casual Social, Acoustic Jam], incorporatedIdeas=[e9337716-03a3-45b0-ac17-9b17390e2774], conflicts=[], compromises=[], uncertainties=[External data regarding exact venue availability, actual vendor quotes, and local weather for Toronto on 2027-04-10 are unknown., UNVERIFIED: All generated proposals are assumptions. Venue availability, actual capacity, catering prices and weather have not been checked; confirm manually.]]]\nConcepts: [EventConcept[id=f88b059c-c6a4-4d6d-9eb9-6be46d142daa, title=Acoustic Stage & Open Mic, summary=A focused live acoustic music event featuring student performers within the budget and attendance limits., themes=[Live Music, Student Performances, Social Gathering], incorporatedIdeas=[e9337716-03a3-45b0-ac17-9b17390e2774], conflicts=[], compromises=[], uncertainties=[External data regarding exact venue availability, actual vendor quotes, and local weather for Toronto on 2027-04-10 are unknown., UNVERIFIED: All generated proposals are assumptions. Venue availability, actual capacity, catering prices and weather have not been checked; confirm manually.]], EventConcept[id=cead6c4a-3762-45bc-bd2e-a29eb12d3462, title=Unplugged Jam and Social, summary=An interactive acoustic music gathering emphasizing casual jams rather than a structured concert format., themes=[Interactive Music, Casual Social, Acoustic Jam], incorporatedIdeas=[e9337716-03a3-45b0-ac17-9b17390e2774], conflicts=[], compromises=[], uncertainties=[External data regarding exact venue availability, actual vendor quotes, and local weather for Toronto on 2027-04-10 are unknown., UNVERIFIED: All generated proposals are assumptions. Venue availability, actual capacity, catering prices and weather have not been checked; confirm manually.]]]",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_b255b79fbafb45dc9f8edad156d51d2b",
+      "case_id": "java-course-preflight",
+      "input_id": "step-4",
+      "spans": [
+        {
+          "trace_id": "9ceb997aceaf66f3df9627321c834e89",
+          "span_id": "e571592729a62b8c",
+          "parent_span_id": null,
+          "name": "chat gemini",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797575661684912980,
+          "end_time_unix_nano": 1797575665472801557,
+          "duration_nano": 3787888577,
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "gcp.gemini"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "planit.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_b255b79fbafb45dc9f8edad156d51d2b",
+      "input_id": "step-4",
+      "step_id": "step-4",
+      "submission_id": "submission-c4f6f501a04071aa355d16ab241df816",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "5b47327680b5a32ebd3e0a50bebda1a3dc1bcdc873361ba7dd4e7c4e92e82071",
+          "size_bytes": 772,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "61bb103b4d7f385dc52bcd9e72a8d034c9286687a93ac7c6158ae38f5b4a7711"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

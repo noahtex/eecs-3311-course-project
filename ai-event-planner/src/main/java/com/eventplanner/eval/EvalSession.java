@@ -17,6 +17,17 @@ public final class EvalSession {
         String s = input.strip();
         String lower = s.toLowerCase(Locale.ROOT);
         try {
+            var translated = BoundedRequests.parse(s);
+            if (translated != null) {
+                if (translated.guidance() != null) return translated.guidance();
+                var responses = new ArrayList<String>();
+                for (String command : translated.commands()) {
+                    String result = answer(command);
+                    responses.add(result);
+                    if (result.startsWith("Could not complete request:") || result.startsWith("Provide ") || result.startsWith("All supplied")) break;
+                }
+                return String.join("\n", responses);
+            }
             if (lower.equals("help")) return "Commands: event create | name | type | location | start | attendance | budget [| end]; event list; event select | id; event view; idea add | organizer | text; idea list; constraint add | text; constraint list; ideas synthesize; concepts list; blueprints generate | concept id | priority; blueprints list; blueprint select | id; blueprint approve; tasks generate/list/approve; schedule build/view/conflicts/approve; budget generate | priority; budget view/validate/approve; faq | question.";
             if (lower.equals("event list") || lower.equals("list events") || lower.equals("show my events"))
                 return facade.listEvents().stream().map(this::eventText).collect(Collectors.joining("\n", "Events:\n", ""));
@@ -59,7 +70,7 @@ public final class EvalSession {
                 case "budget approve", "approve budget" -> { facade.approveBudget(active()); yield "Budget approved."; }
                 default -> "Unsupported or incomplete request. Type help for supported commands and required fields.";
             };
-        } catch (IllegalArgumentException | IllegalStateException | PlanningException ex) {
+        } catch (IllegalArgumentException | IllegalStateException | java.time.DateTimeException | PlanningException ex) {
             return "Could not complete request: " + ex.getMessage();
         }
     }

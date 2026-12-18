@@ -1,0 +1,96 @@
+{
+  "input_id": "step-4",
+  "status": "completed",
+  "output": "Concepts: [EventConcept[id=eb1e4d66-b23f-4d49-9602-81e1c995458e, title=Acoustic Evening, summary=A modest social gathering in Toronto featuring live acoustic music within the budget ceiling., themes=[Live performance, Social gathering], incorporatedIdeas=[a64cfca2-8473-4c13-a7e9-d0c9e6422f7c], conflicts=[Live music expenses may conflict with the strict 500.0 budget ceiling for 20 attendees.], compromises=[Hire a single student musician or local act rather than a full band to stay under budget.], uncertainties=[Weather conditions on 2027-04-10T18:00 in Toronto are unknown., Exact vendor quotes and venue availability are unverified external facts., UNVERIFIED: All generated proposals are assumptions. Venue availability, actual capacity, catering prices and weather have not been checked; confirm manually.]], EventConcept[id=62d4e191-f5ce-4e44-9029-f2e076c338d5, title=Unplugged Social, summary=An intimate social event centered around live background music and mingling for 20 attendees., themes=[Music, Networking], incorporatedIdeas=[a64cfca2-8473-4c13-a7e9-d0c9e6422f7c], conflicts=[Balancing live music equipment rentals with refreshments under the 500.0 budget.], compromises=[Utilize existing club sound equipment and request volunteer performers to reduce costs.], uncertainties=[Weather conditions on 2027-04-10T18:00 in Toronto are unknown., Exact vendor quotes and venue availability are unverified external facts., UNVERIFIED: All generated proposals are assumptions. Venue availability, actual capacity, catering prices and weather have not been checked; confirm manually.]]]",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_ddb450dca04a4134890bb2944916fa84",
+      "case_id": "java-course-preflight",
+      "input_id": "step-4",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_ddb450dca04a4134890bb2944916fa84",
+      "input_id": "step-4",
+      "step_id": "step-4",
+      "submission_id": "submission-67907743c540241413b06f104e9c1cfb",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "d1436533abad6a4c876780613b2d4ce0933e3b5b4d7eccddc29d5493bdf9ad3a",
+          "size_bytes": 208,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "2ef3d40a4b73457bba0c74056cb6add0b981a5a09ad80c4128b0b4306d7944e9"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

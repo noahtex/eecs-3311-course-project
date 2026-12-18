@@ -1,0 +1,124 @@
+{
+  "input_id": "step-4",
+  "status": "completed",
+  "output": "Concepts: [EventConcept[id=e5fcc8d8-8380-479e-8aa7-dd8280080423, title=Acoustic Evening, summary=A low-cost social gathering in Toronto featuring live acoustic music to fit the modest budget., themes=[Live entertainment, Social networking, Cost-effective planning], incorporatedIdeas=[8b2a1d2c-5b85-4a24-ae53-86fa038f4edb], conflicts=[Hiring professional live music for 20 attendees within a 500.00 CAD budget ceiling is extremely restrictive.], compromises=[Use student volunteer musicians or a solo performer instead of a full band to stay within the budget ceiling.], uncertainties=[External data uncertainty: actual vendor quotes, venue availability, and weather are unknown., Specific venue location, resource availability, accessibility, and staffing are unknown., UNVERIFIED: All generated proposals are assumptions. Venue availability, actual capacity, catering prices and weather have not been checked; confirm manually.]], EventConcept[id=3dfa7959-3ec8-47f4-a83f-8dda469f2cbf, title=Interactive Open Mic Gala, summary=A participatory social event where attendees provide the live entertainment to minimize external costs., themes=[Participatory entertainment, Budget management, Community engagement], incorporatedIdeas=[8b2a1d2c-5b85-4a24-ae53-86fa038f4edb], conflicts=[Expecting professional live music while keeping total expenses under 500.00 CAD for 20 attendees leaves little room for other gala elements.], compromises=[Shift from hired live music to an attendee-driven open mic format, allocating the budget entirely to basic refreshments.], uncertainties=[External data uncertainty: actual vendor quotes, venue availability, and weather are unknown., Specific venue location, resource availability, accessibility, and staffing are unknown., UNVERIFIED: All generated proposals are assumptions. Venue availability, actual capacity, catering prices and weather have not been checked; confirm manually.]]]",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_61446f9df237436898b2d177edbf3404",
+      "case_id": "java-course-preflight",
+      "input_id": "step-4",
+      "spans": [
+        {
+          "trace_id": "3be8314ed9bf50c3e1031425e2fbaf1c",
+          "span_id": "d3b7f38b6d6d8609",
+          "parent_span_id": null,
+          "name": "chat gemini",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797567080407398953,
+          "end_time_unix_nano": 1797567082942868744,
+          "duration_nano": 2535469791,
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "gcp.gemini"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "planit.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_61446f9df237436898b2d177edbf3404",
+      "input_id": "step-4",
+      "step_id": "step-4",
+      "submission_id": "submission-145c539cde514e19020d4c9441916387",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "456a39699f47b7855e3cb4b45eac9d9a7a1c9b32a24332e96640763c933ae498",
+          "size_bytes": 772,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "55c6d064a4b51e48c9e9dc5193225929343dfbee09d1ae9eec6406f2f2383e4e"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}
